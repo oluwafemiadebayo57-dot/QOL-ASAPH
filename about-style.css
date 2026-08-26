@@ -1538,7 +1538,7 @@ section { padding: 100px 0; position: relative; }
   }
 }
 
-/* ---------- FOOTER ---------- */
+/* ---------- FOOTER - FULLY RESPONSIVE ---------- */
 footer {
   background: var(--dark);
   color: var(--light);
@@ -1568,7 +1568,7 @@ footer {
 }
 .footer-logo .logo-wrapper h3 {
   font-family: var(--font-heading);
-  font-size: 1.6rem;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
   color: var(--primary);
   margin: 0;
   font-weight: 700;
@@ -1578,7 +1578,7 @@ footer {
   opacity: 0.8;
   font-weight: 300;
   color: var(--light);
-  font-size: 0.95rem;
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
 }
 
 /* Footer Social - No Glass Background, Icons Differentiated */
@@ -1591,15 +1591,16 @@ footer {
 /* Icons in Gold (#FFAE00) - vibrant */
 .footer-social a i {
   color: #FFAE00;
-  font-size: 1.1rem;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
   transition: all 0.3s ease;
+  min-width: 20px;
 }
 
 /* Text in lighter muted color */
 .footer-social a {
   color: #E8D5B5;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: clamp(0.75rem, 1vw, 0.9rem);
   transition: all 0.3s ease;
   display: inline-flex;
   align-items: center;
@@ -1619,29 +1620,61 @@ footer {
 .footer-bottom {
   text-align: center;
   opacity: 0.5;
-  font-size: 0.85rem;
+  font-size: clamp(0.7rem, 1vw, 0.85rem);
   letter-spacing: 1px;
 }
 
-@media (max-width: 768px) {
-  .footer-row {
-    flex-direction: column;
-    gap: 24px;
-    align-items: flex-start;
-  }
+/* ---------- FOOTER RESPONSIVE - SOCIAL ICONS IN STRAIGHT LINE ---------- */
+@media (max-width: 992px) {
   .footer-social {
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-    gap: 12px;
-    background: transparent;
-    backdrop-filter: none;
-    border: none;
-    padding: 0;
+    gap: 14px 20px;
   }
   .footer-social a {
     font-size: 0.85rem;
   }
+  .footer-social a i {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  footer {
+    padding: 40px 0 16px;
+  }
+  .footer-row {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+  
+  /* Social icons in a STRAIGHT LINE on mobile */
+  .footer-social {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    padding: 12px 16px;
+    gap: 14px 18px;
+    background: rgba(255, 246, 225, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 174, 0, 0.08);
+  }
+  
+  .footer-social a {
+    font-size: 0.8rem;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  
+  .footer-social a i {
+    font-size: 0.95rem;
+  }
+  
   .footer-logo .logo-wrapper h3 {
     font-size: 1.3rem;
   }
@@ -1650,18 +1683,53 @@ footer {
   }
 }
 
-@media (max-width: 480px) {
-  footer {
-    padding: 30px 0 15px;
+@media (max-width: 600px) {
+  .footer-social {
+    gap: 10px 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
   }
   .footer-social a {
-    font-size: 0.8rem;
+    font-size: 0.7rem;
+    gap: 4px;
   }
   .footer-social a i {
-    font-size: 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  footer {
+    padding: 30px 0 12px;
+  }
+  .footer-row {
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+  
+  .footer-social {
+    gap: 8px 12px;
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+  .footer-social a {
+    font-size: 0.65rem;
+    gap: 4px;
+  }
+  .footer-social a i {
+    font-size: 0.8rem;
+    min-width: 16px;
+  }
+  
+  .footer-logo .logo-wrapper h3 {
+    font-size: 1.1rem;
+  }
+  .footer-logo p {
+    font-size: 0.75rem;
   }
   .footer-bottom {
-    font-size: 0.75rem;
+    font-size: 0.65rem;
   }
 }
 

@@ -336,23 +336,42 @@ h1, h2, h3, h4 {
   }
 }
 
-/* ---------- HERO ---------- */
+/* ---------- HERO - WITH BACKGROUND IMAGE ---------- */
 #hero {
   min-height: 100vh;
   display: flex;
   align-items: center;
   text-align: center;
-  background: linear-gradient(135deg, #040404 40%, #FF5900 100%);
   position: relative;
   padding: 120px 0 80px;
+  background: 
+    linear-gradient(135deg, rgba(4, 4, 4, 0.75) 40%, rgba(255, 89, 0, 0.55) 100%),
+    url('https://res.cloudinary.com/izxlyyn5/image/upload/v1787566571/qa11.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
+
+/* Fallback gradient if image doesn't load */
 #hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(4,4,4,0.5);
+  background: linear-gradient(135deg, rgba(4, 4, 4, 0.5) 40%, rgba(255, 89, 0, 0.3) 100%);
   z-index: 0;
 }
+
+/* Subtle overlay for depth - darkens bottom slightly */
+#hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(4, 4, 4, 0.4) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
 #hero .container {
   position: relative;
   z-index: 2;
@@ -360,7 +379,7 @@ h1, h2, h3, h4 {
 
 /* Hero Glass Card Effect */
 .hero-content {
-  background: rgba(4, 4, 4, 0.4);
+  background: rgba(4, 4, 4, 0.45);
   backdrop-filter: blur(25px);
   -webkit-backdrop-filter: blur(25px);
   border: 1px solid rgba(255, 174, 0, 0.3);
@@ -368,7 +387,7 @@ h1, h2, h3, h4 {
   padding: 60px 50px;
   max-width: 900px;
   margin: 0 auto;
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
   transition: all 0.3s ease;
 }
 .hero-content:hover {
@@ -396,10 +415,17 @@ h1, h2, h3, h4 {
   font-weight: 300;
   letter-spacing: 0.5px;
   opacity: 0.95;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 /* Mobile: Hero heading - line break between "ANCIENT SOUNDS" and "TO YAHWEH" */
 @media (max-width: 768px) {
+  #hero {
+    background-attachment: scroll;
+    padding: 100px 0 50px;
+    min-height: 90vh;
+  }
+  
   .hero-content .hero-heading {
     display: block;
     font-size: clamp(1.8rem, 7vw, 2.4rem);
@@ -418,10 +444,16 @@ h1, h2, h3, h4 {
     padding: 35px 20px; 
     margin: 0 15px; 
     border-radius: 20px;
+    background: rgba(4, 4, 4, 0.55);
   }
 }
 
 @media (max-width: 480px) {
+  #hero {
+    padding: 80px 0 40px;
+    min-height: 85vh;
+  }
+  
   .hero-content .hero-heading {
     font-size: 1.5rem;
   }
@@ -1086,7 +1118,7 @@ h1, h2, h3, h4 {
   }
 }
 
-/* ---------- FOOTER ---------- */
+/* ---------- FOOTER - FULLY RESPONSIVE ---------- */
 footer {
   background: var(--dark);
   color: var(--light);
@@ -1102,7 +1134,7 @@ footer {
   border-bottom: 1px solid rgba(255, 174, 0, 0.1);
 }
 
-/* Footer Logo - Image Removed */
+/* Footer Logo */
 .footer-logo {
   display: flex;
   flex-direction: column;
@@ -1147,6 +1179,7 @@ footer {
   color: #FFAE00;
   font-size: 1.1rem;
   transition: all 0.3s ease;
+  min-width: 20px;
 }
 
 /* Text in lighter muted color */
@@ -1177,22 +1210,58 @@ footer {
   letter-spacing: 1px;
 }
 
-@media (max-width: 768px) {
-  .footer-row { 
-    flex-direction: column; 
-    gap: 24px; 
-    align-items: flex-start; 
-  }
-  .footer-social { 
-    flex-direction: column; 
-    align-items: flex-start; 
-    width: 100%; 
-    padding: 14px 18px;
-    gap: 12px;
+/* ---------- FOOTER RESPONSIVE - SOCIAL ICONS IN STRAIGHT LINE ---------- */
+@media (max-width: 992px) {
+  .footer-social {
+    gap: 14px 20px;
+    padding: 14px 20px;
   }
   .footer-social a {
     font-size: 0.85rem;
   }
+  .footer-social a i {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  footer {
+    padding: 40px 0 16px;
+  }
+  .footer-row {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+  
+  /* Social icons in a STRAIGHT LINE on mobile */
+  .footer-social {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    padding: 12px 16px;
+    gap: 14px 18px;
+    background: rgba(255, 246, 225, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 174, 0, 0.08);
+  }
+  
+  .footer-social a {
+    font-size: 0.8rem;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  
+  .footer-social a i {
+    font-size: 0.95rem;
+  }
+  
   .footer-logo .logo-wrapper h3 {
     font-size: 1.3rem;
   }
@@ -1201,22 +1270,53 @@ footer {
   }
 }
 
-@media (max-width: 480px) {
-  footer {
-    padding: 30px 0 15px;
-  }
+@media (max-width: 600px) {
   .footer-social {
-    padding: 12px 14px;
-    gap: 10px;
+    gap: 10px 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
   }
   .footer-social a {
-    font-size: 0.8rem;
+    font-size: 0.7rem;
+    gap: 4px;
   }
   .footer-social a i {
-    font-size: 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  footer {
+    padding: 30px 0 12px;
+  }
+  .footer-row {
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+  
+  .footer-social {
+    gap: 8px 12px;
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+  .footer-social a {
+    font-size: 0.65rem;
+    gap: 4px;
+  }
+  .footer-social a i {
+    font-size: 0.8rem;
+    min-width: 16px;
+  }
+  
+  .footer-logo .logo-wrapper h3 {
+    font-size: 1.1rem;
+  }
+  .footer-logo p {
+    font-size: 0.75rem;
   }
   .footer-bottom {
-    font-size: 0.75rem;
+    font-size: 0.65rem;
   }
 }
 
@@ -1236,20 +1336,10 @@ footer {
   section {
     padding: 60px 0;
   }
-  
-  #hero {
-    padding: 100px 0 50px;
-    min-height: 90vh;
-  }
 }
 
 @media (max-width: 480px) {
   section {
     padding: 40px 0;
-  }
-  
-  #hero {
-    padding: 80px 0 40px;
-    min-height: 85vh;
   }
 }
