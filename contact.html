@@ -27,11 +27,7 @@
   <button id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
   <!-- FLOATING WHATSAPP BUTTON -->
-  <a href="https://wa.me/2348164566735?text=Hello%20QOL%20ASAPH%2C%20I'd%20like%20to%20connect%20with%20you." 
-     class="whatsapp-float" 
-     aria-label="Chat on WhatsApp"
-     target="_blank"
-     rel="noopener noreferrer">
+  <a href="https://chat.whatsapp.com/GTGNbGMsr5Y1MJ9ZY4Gsnc" class="whatsapp-float" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
     <i class="fab fa-whatsapp"></i>
   </a>
 
@@ -39,7 +35,7 @@
   <header class="navbar" id="navbar">
     <div class="container">
       <div class="logo">
-        <img src="images/QOL ASAPH GOLD.png" alt="QOL ASAPH Logo" width="45" height="45">
+        <img src="images/QOL ASAPH GOLD.png" alt="QOL ASAPH Logo">
         QOL ASAPH
       </div>
       <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -49,7 +45,7 @@
         <li><a href="index.html">HOME</a></li>
         <li><a href="about.html">ABOUT US</a></li>
         <li><a href="events.html">EVENTS</a></li>
-        <li><a href="#hero" class="active">CONTACT US</a></li>
+        <li><a href="#" class="active">CONTACT US</a></li>
         <!-- JOIN US - Distinct WhatsApp Button Style -->
         <li>
           <a href="https://chat.whatsapp.com/GTGNbGMsr5Y1MJ9ZY4Gsnc" 
@@ -69,7 +65,6 @@
     <div class="container hero-content">
       <div class="hero-glass-card">
         <h1>CONTACT US</h1>
-        <!-- <div class="breadcrumb">Home / Contact Us</div> -->
         <div class="golden-line"></div>
         <p class="hero-subtitle">We'd love to hear from you</p>
       </div>
@@ -88,14 +83,14 @@
         <div class="contact-card">
           <div class="contact-icon"><i class="fas fa-envelope"></i></div>
           <h3>EMAIL US</h3>
-          <p class="contact-detail">Qolasaph@gmail.com</p>
+          <p class="contact-detail">info@qolasaph.com</p>
           <p class="contact-subtext">We'll respond within 24 hours</p>
         </div>
         <!-- Card 2 - Phone -->
         <div class="contact-card">
           <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
           <h3>CALL US</h3>
-          <p class="contact-detail"><a href="tel:+2348164566735" style="color: #FF5900;">+234 816 456 6735</a></p>
+          <p class="contact-detail">+234 816 456 6735</p>
           <p class="contact-subtext">Available Monday - Saturday, 9AM - 6PM</p>
         </div>
         <!-- Card 3 - Location -->
@@ -110,10 +105,11 @@
           <div class="contact-icon"><i class="fas fa-share-alt"></i></div>
           <h3>FOLLOW US</h3>
           <div class="social-icons-row">
-            <a href="https://www.instagram.com/qolasaph?igsh=MWpsNGw3bmlyZXNyYQ==" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-            <a href="https://youtube.com/@obi_victor?si=jbAP3Y9rRQ0rjOH6" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
-            <a href="https://t.me/QolAsaph" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i></a>
-            <a href="https://chat.whatsapp.com/GTGNbGMsr5Y1MJ9ZY4Gsnc" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/qolasaph?igsh=MWpsNGw3bmlyZXNyYQ==" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://youtube.com/@obi_victor?si=jbAP3Y9rRQ0rjOH6" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://t.me/QolAsaph" target="_blank"><i class="fab fa-telegram"></i></a>
+            <a href="https://www.tiktok.com/@obivictor5?_r=1&_t=ZS-999fozNgAIH" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="https://chat.whatsapp.com/GTGNbGMsr5Y1MJ9ZY4Gsnc" target="_blank"><i class="fab fa-whatsapp"></i></a>
           </div>
           <p class="contact-subtext">Join our community online</p>
         </div>
@@ -131,10 +127,7 @@
       <div class="form-container full-width">
         <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
           <!-- Web3Forms Access Key -->
-          <input type="hidden" name="access_key" value="2942626a-f8db-4801-b78b-0278e19528c6">
-          
-          <!-- Honeypot Spam Protection -->
-          <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+          <input type="hidden" name="access_key" value="c3c115e3-3ae8-4a00-89b1-04b3802101ff">
           
           <div class="form-row">
             <div class="form-group">
@@ -165,14 +158,15 @@
           </div>
           <div class="form-group">
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
           </div>
           
-          <input type="hidden" name="redirect" value="https://yourwebsite.com/thank-you.html">
+          <!-- Honeypot Spam Protection -->
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none !important;">
           
+          <div id="formStatus" class="form-status"></div>
           <button type="submit" class="btn-submit">SEND MESSAGE</button>
         </form>
-        <div id="formStatus" class="form-status" style="display: none;"></div>
       </div>
     </div>
   </section>
@@ -187,19 +181,14 @@
             <div class="pp-icon"><i class="fas fa-hands-praying"></i></div>
             <h3>PRAYER REQUEST</h3>
             <p>We would be honored to pray with you. Share your prayer requests with us.</p>
-            <a href="#contact-form-section" class="btn-pp btn-prayer">SEND PRAYER REQUEST</a>
+            <a href="#" class="btn-pp btn-prayer">SEND PRAYER REQUEST</a>
           </div>
           <!-- Right - Partnership -->
           <div class="pp-item">
             <div class="pp-icon partnership-icon"><i class="fas fa-handshake"></i></div>
             <h3>PARTNERSHIP</h3>
             <p>Partner with us in raising pleasant incense to Yahweh. Your support makes a difference.</p>
-            <a href="https://wa.me/2348164566735?text=Hello%20QOL%20ASAPH%2C%20I'm%20interested%20in%20becoming%20a%20partner.%20I'd%20like%20to%20know%20more%20about%20how%20I%20can%20support%20the%20ministry." 
-               class="btn-pp btn-partner" 
-               target="_blank" 
-               rel="noopener noreferrer">
-              <i class="fab fa-whatsapp"></i> BECOME A PARTNER
-            </a>
+            <a href="#" class="btn-pp btn-partner">BECOME A PARTNER</a>
           </div>
         </div>
       </div>
@@ -238,7 +227,7 @@
             <i class="fas fa-chevron-down"></i>
           </div>
           <div class="faq-answer">
-            <p>We'd love to hear your testimony! You can submit it through our contact form, email us directly at testimonies@qolasaph.com, or share it on our social media.</p>
+            <p>We'd love to hear your testimony! You can submit it through our contact form, email us directly at Qolasaph@gmail.com, or share it on our social media.</p>
           </div>
         </div>
         <div class="faq-item">
@@ -247,7 +236,7 @@
             <i class="fas fa-chevron-down"></i>
           </div>
           <div class="faq-answer">
-            <p>Follow us on social media, join our WhatsApp group, or subscribe to our newsletter for updates on events, releases, and gatherings.</p>
+            <p>Follow us on social media, join our WhatsApp group, or check our website regularly for updates on events, releases, and gatherings.</p>
           </div>
         </div>
       </div>
@@ -262,30 +251,11 @@
         <h2>CONNECT WITH US ON SOCIAL MEDIA</h2>
         <p class="connect-sub">Follow us for daily inspiration, updates, and ancient sounds</p>
         <div class="social-icons-large">
-          <a href="https://www.instagram.com/qolasaph?igsh=MWpsNGw3bmlyZXNyYQ==" 
-             class="social-circle" 
-             target="_blank" 
-             rel="noopener noreferrer">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a href="https://youtube.com/@obi_victor?si=jbAP3Y9rRQ0rjOH6" 
-             class="social-circle" 
-             target="_blank" 
-             rel="noopener noreferrer">
-            <i class="fab fa-youtube"></i>
-          </a>
-          <a href="https://t.me/QolAsaph" 
-             class="social-circle" 
-             target="_blank" 
-             rel="noopener noreferrer">
-            <i class="fab fa-telegram"></i>
-          </a>
-          <a href="https://chat.whatsapp.com/GTGNbGMsr5Y1MJ9ZY4Gsnc" 
-             class="social-circle" 
-             target="_blank" 
-             rel="noopener noreferrer">
-            <i class="fab fa-whatsapp"></i>
-          </a>
+          <a href="https://www.instagram.com/qolasaph?igsh=MWpsNGw3bmlyZXNyYQ==" class="social-circle" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com/@obi_victor?si=jbAP3Y9rRQ0rjOH6" class="social-circle" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://t.me/QolAsaph" class="social-circle" target="_blank"><i class="fab fa-telegram"></i></a>
+          <a href="https://www.tiktok.com/@obivictor5?_r=1&_t=ZS-999fozNgAIH" class="social-circle" target="_blank"><i class="fab fa-tiktok"></i></a>
+          <a href="https://chat.whatsapp.com/GTGNbGMsr5Y1MJ9ZY4Gsnc" class="social-circle" target="_blank"><i class="fab fa-whatsapp"></i></a>
         </div>
       </div>
     </div>
@@ -298,43 +268,37 @@
         <h2>READY TO CONNECT WITH US?</h2>
         <p>We'd love to hear from you and welcome you into our community</p>
         <div class="cta-buttons">
-          <a href="#" class="btn-cta btn-cta-primary">JOIN THE TRAIN</a>
-          <a href="https://chat.whatsapp.com/GTGNbGMsr5Y1MJ9ZY4Gsnc" 
-             class="btn-cta btn-cta-secondary" 
-             target="_blank"
-             rel="noopener noreferrer">
-            <i class="fab fa-whatsapp"></i> JOIN OUR COMMUNITY
+          <a href="https://chat.whatsapp.com/GTGNbGMsr5Y1MJ9ZY4Gsnc" class="btn-cta btn-cta-primary" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> JOIN THE TRAIN
           </a>
+          <a href="#" class="btn-cta btn-cta-secondary">BECOME A PARTNER</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 8: FOOTER -->
+  <!-- SECTION 8: FOOTER - Updated to match other pages -->
   <footer>
     <div class="container">
       <div class="footer-row">
         <div class="footer-logo">
           <div class="logo-wrapper">
-            <img src="images/QOL ASAPH GOLD.png" alt="QOL ASAPH Logo" width="45" height="45">
+            <!-- Logo image removed - only text remains -->
             <h3>QOL ASAPH</h3>
           </div>
           <p>Raising pleasant incense to Yahweh</p>
         </div>
         <div class="footer-social">
           <a href="https://chat.whatsapp.com/GTGNbGMsr5Y1MJ9ZY4Gsnc" 
-             target="_blank"
+             target="_blank" 
              rel="noopener noreferrer">
             <i class="fab fa-whatsapp"></i> JOIN WHATSAPP GROUP
           </a>
-          <a href="https://t.me/QolAsaph" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-telegram"></i> JOIN TELEGRAM
-          </a>
           <a href="tel:+2348164566735"><i class="fas fa-phone-alt"></i> +234 816 456 6735</a>
           <a href="mailto:Qolasaph@gmail.com"><i class="fas fa-envelope"></i> Qolasaph@gmail.com</a>
+          <a href="#" target="_blank"><i class="fab fa-instagram"></i> @qolasaph</a>
         </div>
       </div>
-      <div class="footer-divider"></div>
       <div class="footer-bottom">© 2026 QOL ASAPH. All Rights Reserved.</div>
     </div>
   </footer>

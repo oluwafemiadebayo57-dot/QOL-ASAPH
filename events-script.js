@@ -62,79 +62,20 @@ setInterval(updateCountdown, 1000);
 let videoModal = null;
 let videoPlayer = null;
 
-function createVideoModal() {
-  // Check if modal already exists
-  if (document.getElementById('videoModal')) {
-    return;
-  }
-  
-  // Create modal container
-  const modal = document.createElement('div');
-  modal.id = 'videoModal';
-  modal.className = 'video-modal';
-  modal.innerHTML = `
-    <div class="video-modal-content">
-      <span class="video-modal-close" onclick="closeVideoModal()">&times;</span>
-      <div class="video-modal-play-btn" id="videoPlayBtn" onclick="playVideo()">
-        <i class="fas fa-play"></i>
-      </div>
-      <video id="highlightVideo" preload="metadata" controls>
-        <source src="https://res.cloudinary.com/izxlyyn5/video/upload/v1787569255/GOHP_HIGHLIGHT_1.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-  `;
-  document.body.appendChild(modal);
-  
-  videoModal = document.getElementById('videoModal');
-  videoPlayer = document.getElementById('highlightVideo');
-  
-  // Close modal on click outside
-  modal.addEventListener('click', function(e) {
-    if (e.target === this) {
-      closeVideoModal();
-    }
-  });
-  
-  // Close on Escape key
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      closeVideoModal();
-    }
-  });
-  
-  // Handle video events
-  videoPlayer.addEventListener('play', function() {
-    const playBtn = document.getElementById('videoPlayBtn');
-    if (playBtn) playBtn.classList.add('hidden');
-  });
-  
-  videoPlayer.addEventListener('pause', function() {
-    const playBtn = document.getElementById('videoPlayBtn');
-    if (playBtn) playBtn.classList.remove('hidden');
-  });
-  
-  videoPlayer.addEventListener('ended', function() {
-    const playBtn = document.getElementById('videoPlayBtn');
-    if (playBtn) playBtn.classList.remove('hidden');
-  });
-}
-
 function openVideoModal() {
-  // Create modal if it doesn't exist
-  if (!document.getElementById('videoModal')) {
-    createVideoModal();
-  }
-  
   videoModal = document.getElementById('videoModal');
   videoPlayer = document.getElementById('highlightVideo');
+  
+  if (!videoModal) return;
   
   // Show modal
   videoModal.classList.add('open');
   document.body.style.overflow = 'hidden';
   
   // Reset video and show play button
-  videoPlayer.currentTime = 0;
+  if (videoPlayer) {
+    videoPlayer.currentTime = 0;
+  }
   const playBtn = document.getElementById('videoPlayBtn');
   if (playBtn) playBtn.classList.remove('hidden');
 }
@@ -161,6 +102,21 @@ function playVideo() {
     if (playBtn) playBtn.classList.add('hidden');
   }
 }
+
+// Close video modal on escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeVideoModal();
+  }
+});
+
+// Close video modal on click outside
+document.addEventListener('click', function(e) {
+  const modal = document.getElementById('videoModal');
+  if (e.target === modal) {
+    closeVideoModal();
+  }
+});
 
 // ============================================================
 // LIGHTBOX
@@ -220,12 +176,9 @@ function toggleGallery() {
 }
 
 // ============================================================
-// DOMContentLoaded - Initialize video modal
+// DOMContentLoaded - Initialize video modal button
 // ============================================================
 document.addEventListener('DOMContentLoaded', function() {
-  // Create video modal on load
-  createVideoModal();
-  
   // Set up WATCH HIGHLIGHT button
   const watchHighlightBtn = document.querySelector('.btn-recap');
   if (watchHighlightBtn) {

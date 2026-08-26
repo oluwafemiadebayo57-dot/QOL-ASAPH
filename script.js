@@ -52,31 +52,12 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // ----- COUNTDOWN (target Aug 24, 2026 18:00:00) -----
+  // ----- COUNTDOWN REMOVED -----
+  // The countdown timer and all related functions have been removed.
+  // Only the release status check remains to show/hide buttons.
+
+  // ----- RELEASE STATUS CHECK (without countdown) -----
   var target = new Date('August 24, 2026 18:00:00').getTime();
-  
-  function updateCountdown() {
-    var now = Date.now();
-    var diff = target - now;
-    var isReleased = diff <= 0;
-    
-    if (isReleased) {
-      document.getElementById('days').textContent = '00';
-      document.getElementById('hours').textContent = '00';
-      document.getElementById('minutes').textContent = '00';
-      document.getElementById('seconds').textContent = '00';
-      showReleaseActions();
-    } else {
-      var days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      var secs = Math.floor((diff % (1000 * 60)) / 1000);
-      document.getElementById('days').textContent = String(days).padStart(2, '0');
-      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('minutes').textContent = String(mins).padStart(2, '0');
-      document.getElementById('seconds').textContent = String(secs).padStart(2, '0');
-    }
-  }
 
   function showReleaseActions() {
     var preSaveBtn = document.getElementById('preSaveBtn');
@@ -98,18 +79,11 @@
     var now = Date.now();
     if (now >= target) {
       showReleaseActions();
-      // Update countdown to show zeros
-      document.getElementById('days').textContent = '00';
-      document.getElementById('hours').textContent = '00';
-      document.getElementById('minutes').textContent = '00';
-      document.getElementById('seconds').textContent = '00';
     }
   }
 
-  // Initial call
-  updateCountdown();
-  // Update every second
-  setInterval(updateCountdown, 1000);
+  // Initial call to check release status
+  checkReleaseStatus();
 
   // ----- FAQ ACCORDION (only one open) -----
   var faqItems = document.querySelectorAll('.faq-item');

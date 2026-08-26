@@ -39,7 +39,6 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html">HOME</a></li>
         <li><a href="#hero" class="active">ABOUT US</a></li>
-        <!-- <li><a href="#story">PROJECTS</a></li> -->
         <li><a href="events.html">EVENTS</a></li>
         <li><a href="contact.html">CONTACT US</a></li>
         <!-- JOIN US - Distinct WhatsApp Button Style -->
@@ -76,14 +75,12 @@
           <div class="subtext-glass glass-light">
             <p>WE ARE GATHERERS AND ASSEMBLERS OF ANCIENT SOUNDS SADDLED WITH PRIESTLY DUTIES TO MINISTER DUTIFULLY IN THE PRESENCE AFTER THE ORDER OF ASAPH</p>
           </div>
-          <a href="#story" class="btn-glass btn-primary-glass">LEARN MORE ABOUT OUR JOURNEY</a>
+          <div class="btn-wrapper">
+            <a href="#story" class="btn-glass btn-primary-glass">LEARN MORE ABOUT OUR JOURNEY</a>
+          </div>
         </div>
         <div class="who-image">
           <img src="https://res.cloudinary.com/izxlyyn5/image/upload/v1787566683/QOL_ASAPH_GOLD.png" alt="QOL ASAPH Logo" />
-          <!-- <div class="who-glass-card glass-gold"> -->
-            <!-- <i class="fas fa-harp"></i> -->
-            <!-- <span>Ancient Sounds</span> -->
-          </div>
         </div>
       </div>
     </div>
@@ -94,7 +91,7 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title gold">THE LEADER BEHIND THE ASSIGNMENT</h2>
-        <p class="section-subtitle">"Before a man can lead people into a place, he must have encountered that place himself."</p>
+        <p class="section-subtitle leader-subtitle">"Before a man can lead people into a place, he must have encountered that place himself."</p>
       </div>
       <div class="leader-grid">
         <!-- Left Column - Image -->
@@ -275,14 +272,20 @@
           <h3>OUR MISSION</h3>
           <p>Qôl Asaph exists to fulfill this vision through four primary expressions:</p>
           <ul>
-            <li><strong>THE MINISTRY OF THE WORD</strong> — To preach and minister the Word of God with depth, clarity, precision, and spiritual understanding. We believe sound cannot replace the Word. The Word establishes truth, provides foundation, brings understanding, and gives form to what we carry.</li>
-            <li><strong>THE DEMONSTRATION OF THE POWER OF THE HOLY SPIRIT</strong> — To demonstrate the power of the Holy Spirit through prayer, prophecy, faith, healing, deliverance, and the operation of the gifts of the Spirit. We believe the Gospel is not merely communicated through words but can also be demonstrated through the power of the Spirit. Our pursuit is not the manifestation itself, but Christ being revealed through the manifestation.</li>
-            <li><strong>THE RAISING OF PROPHETIC PSALMISTS &amp; WORSHIPERS</strong> — To raise prophetic psalmists and worshipers who will stand at the gates of stewardship, carrying sanctity through yieldedness, consecration, and alignment with God. We seek to raise worshipers whose ministry flows from the Presence rather than performance; men and women who understand that the privilege of carrying sound comes with the responsibility of maintaining the altar from which the sound proceeds. The goal is not simply to raise singers. It is to raise priests who can carry sound.</li>
-            <li><strong>THE MAKING OF MATURED DISCIPLES</strong> — To raise spiritually and intellectually mature disciples through intentional discipleship, mentorship, accountability, instruction, and formation. We believe that spiritual maturity must be accompanied by intellectual maturity, character, responsibility, and the ability to faithfully steward what has been entrusted. Therefore, Qôl Asaph is committed not merely to gathering people, but to forming people.</li>
+            <li><strong class="mission-title">THE MINISTRY OF THE WORD</strong> — To preach and minister the Word of God with depth, clarity, precision, and spiritual understanding. We believe sound cannot replace the Word. The Word establishes truth, provides foundation, brings understanding, and gives form to what we carry.</li>
+            <li><strong class="mission-title">THE DEMONSTRATION OF THE POWER OF THE HOLY SPIRIT</strong> — To demonstrate the power of the Holy Spirit through prayer, prophecy, faith, healing, deliverance, and the operation of the gifts of the Spirit. We believe the Gospel is not merely communicated through words but can also be demonstrated through the power of the Spirit. Our pursuit is not the manifestation itself, but Christ being revealed through the manifestation.</li>
+            <li><strong class="mission-title">THE RAISING OF PROPHETIC PSALMISTS &amp; WORSHIPERS</strong> — To raise prophetic psalmists and worshipers who will stand at the gates of stewardship, carrying sanctity through yieldedness, consecration, and alignment with God. We seek to raise worshipers whose ministry flows from the Presence rather than performance; men and women who understand that the privilege of carrying sound comes with the responsibility of maintaining the altar from which the sound proceeds. The goal is not simply to raise singers. It is to raise priests who can carry sound.</li>
+            <li><strong class="mission-title">THE MAKING OF MATURED DISCIPLES</strong> — To raise spiritually and intellectually mature disciples through intentional discipleship, mentorship, accountability, instruction, and formation. We believe that spiritual maturity must be accompanied by intellectual maturity, character, responsibility, and the ability to faithfully steward what has been entrusted. Therefore, Qôl Asaph is committed not merely to gathering people, but to forming people.</li>
           </ul>
           <div style="margin-top: 20px; padding: 16px 18px; background: rgba(255, 174, 0, 0.06); border-radius: 12px; border-left: 3px solid var(--secondary);">
             <p style="font-weight: 700; color: var(--secondary); letter-spacing: 0.5px;">OUR MANTRA AND PATTERN</p>
-            <p style="color: #d4c9b4; font-style: italic;">We come into the Presence. We are formed in the Presence. We receive and steward what is entrusted. We minister from what we have received. And through faithful ministry, we represent the reality of God's Kingdom in the earth.</p>
+            <p style="color: #d4c9b4; font-style: italic; line-height: 2;">
+              We come into the Presence.<br>
+              We are formed in the Presence.<br>
+              We receive and steward what is entrusted.<br>
+              We minister from what we have received.<br>
+              And through faithful ministry, we represent the reality of God's Kingdom in the earth.
+            </p>
           </div>
         </div>
       </div>
@@ -309,18 +312,17 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- FOOTER - Matches Home Page -->
   <footer>
     <div class="container">
       <div class="footer-row">
         <div class="footer-logo">
           <div class="logo-wrapper">
-            <img src="/images/QOL ASAPH GOLD.png" alt="QOL ASAPH Logo" />
             <h3>QOL ASAPH</h3>
           </div>
           <p>Raising pleasant incense to Yahweh</p>
         </div>
-        <div class="footer-social glass-footer">
+        <div class="footer-social">
           <a href="https://chat.whatsapp.com/GTGNbGMsr5Y1MJ9ZY4Gsnc" 
              target="_blank" 
              rel="noopener noreferrer">
@@ -331,7 +333,6 @@
           <a href="#" target="_blank"><i class="fab fa-instagram"></i> @qolasaph</a>
         </div>
       </div>
-      <div class="footer-divider"></div>
       <div class="footer-bottom">© 2026 QOL ASAPH. All Rights Reserved.</div>
     </div>
   </footer>
